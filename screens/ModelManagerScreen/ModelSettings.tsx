@@ -15,7 +15,8 @@ import Alert from '@components/views/Alert'
 import HeaderTitle from '@components/views/HeaderTitle'
 import { AppSettings } from '@lib/constants/appSettings'
 import { useLocalModelResourceState } from '@lib/engine/local/operations'
-import { useLocalPreferences } from '@lib/engine/local/preferences'
+
+import { useLocalPreferences, cacheTypeValues, flashAttnValues } from '@lib/engine/local/preferences'
 import { deleteLocalSession, localSessionSize } from '@lib/engine/local/sessions'
 import useBackendDevices from '@lib/hooks/BackendDevices'
 import { Logger } from '@lib/state/logger'
@@ -23,6 +24,7 @@ import { Theme } from '@lib/theme/themeManager'
 import { readableFileSize } from '@lib/utils/file'
 
 const deviceLabels = { GPUOpenCL: 'OpenCL', HTP0: 'Hexagon', CPU: 'CPU' }
+
 
 const ModelSettings = () => {
     const { spacing } = Theme.useTheme()
@@ -83,7 +85,7 @@ const ModelSettings = () => {
                                 setConfig({ ...config, context_length: value })
                             }
                             min={1024}
-                            max={32768}
+                            max={262144}
                             step={1024}
                             disabled={modelLoading}
                         />
@@ -107,6 +109,16 @@ const ModelSettings = () => {
                             disabled={modelLoading}
                         />
 
+                        <ThemedSlider
+                            label="Micro Batch (uBatch)"
+                            value={config.ubatch}
+                            onValueChange={(value) => setConfig({ ...config, ubatch: value })}
+                            min={16}
+                            max={1024}
+                            step={16}
+                            disabled={modelLoading}
+                      />
+
                         {(Platform.OS === 'ios' || devices.length > 1) && (
                             <ThemedSlider
                                 label={t('model.gpulayers')}
@@ -120,6 +132,36 @@ const ModelSettings = () => {
                                 disabled={modelLoading}
                             />
                         )}
+
+                        <HorizontalSelector
+                          label="Flash Attention"
+                          values={flashAttnValues.map((item) => ({
+                              label: item.toUpperCase(),
+                              value: item,
+                          }))}
+                          selected={config.flash_attn}
+                          onPress={(value) => setConfig({ ...config, flash_attn: value })}
+                      />
+
+                      <HorizontalSelector
+                          label="KV Cache Type (K)"
+                          values={cacheTypeValues.map((item) => ({
+                              label: item.toUpperCase(),
+                              value: item,
+                          }))}
+                          selected={config.cache_type_k}
+                          onPress={(value) => setConfig({ ...config, cache_type_k: value })}
+                      />
+
+                      <HorizontalSelector
+                          label="KV Cache Type (V)"
+                          values={cacheTypeValues.map((item) => ({
+                              label: item.toUpperCase(),
+                              value: item,
+                          }))}
+                          selected={config.cache_type_v}
+                          onPress={(value) => setConfig({ ...config, cache_type_v: value })}
+                      />
 
                         <ThemedSwitchRow
                             label={t('model.contextshift')}
@@ -144,6 +186,36 @@ const ModelSettings = () => {
                                 }}
                             />
                         )}
+
+                        <ThemedSwitchRow
+                          label={t("Use mmap")}
+                          value={config.use_mmap}
+                          onChangeValue={(value) => setConfig({ ...config, use_mmap: value })}
+                      />
+
+                      <ThemedSwitchRow
+                          label={t("Use mlock")}
+                          value={config.use_mlock}
+                          onChangeValue={(value) => setConfig({ ...config, use_mlock: value })}
+                      />
+
+                      <ThemedSwitchRow
+                          label={t("Unified KV Cache")}
+                          value={config.kv_unified}
+                          onChangeValue={(value) => setConfig({ ...config, kv_unified: value })}
+                      />
+
+                      <ThemedSwitchRow
+                          label={t("Full SWA Cache")}
+                          value={config.swa_full}
+                          onChangeValue={(value) => setConfig({ ...config, swa_full: value })}
+                      />
+
+                      <ThemedSwitchRow
+                          label="Disable Extra Buffers"
+                          value={config.no_extra_bufts}
+                          onChangeValue={(value) => setConfig({ ...config, no_extra_bufts: value })}
+                      />
                     </>
                 )}
                 <SectionTitle>{t('model.settings.advanced')}</SectionTitle>
