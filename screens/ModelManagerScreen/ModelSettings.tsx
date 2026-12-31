@@ -117,7 +117,7 @@ const ModelSettings = () => {
                             max={1024}
                             step={16}
                             disabled={modelLoading}
-                      />
+                        />
 
                         {(Platform.OS === 'ios' || devices.length > 1) && (
                             <ThemedSlider
@@ -141,27 +141,27 @@ const ModelSettings = () => {
                           }))}
                           selected={config.flash_attn}
                           onPress={(value) => setConfig({ ...config, flash_attn: value })}
-                      />
+                        />
 
-                      <HorizontalSelector
-                          label="KV Cache Type (K)"
-                          values={cacheTypeValues.map((item) => ({
-                              label: item.toUpperCase(),
-                              value: item,
-                          }))}
-                          selected={config.cache_type_k}
-                          onPress={(value) => setConfig({ ...config, cache_type_k: value })}
-                      />
+                        <HorizontalSelector
+                            label="KV Cache Type (K)"
+                            values={cacheTypeValues.map((item) => ({
+                                label: item.toUpperCase(),
+                                value: item,
+                            }))}
+                            selected={config.cache_type_k}
+                            onPress={(value) => setConfig({ ...config, cache_type_k: value })}
+                        />
 
-                      <HorizontalSelector
-                          label="KV Cache Type (V)"
-                          values={cacheTypeValues.map((item) => ({
-                              label: item.toUpperCase(),
-                              value: item,
-                          }))}
-                          selected={config.cache_type_v}
-                          onPress={(value) => setConfig({ ...config, cache_type_v: value })}
-                      />
+                        <HorizontalSelector
+                            label="KV Cache Type (V)"
+                            values={cacheTypeValues.map((item) => ({
+                                label: item.toUpperCase(),
+                                value: item,
+                            }))}
+                            selected={config.cache_type_v}
+                            onPress={(value) => setConfig({ ...config, cache_type_v: value })}
+                        />
 
                         <ThemedSwitchRow
                             label={t('model.contextshift')}
@@ -191,31 +191,31 @@ const ModelSettings = () => {
                           label={t("Use mmap")}
                           value={config.use_mmap}
                           onChangeValue={(value) => setConfig({ ...config, use_mmap: value })}
-                      />
+                        />
 
-                      <ThemedSwitchRow
-                          label={t("Use mlock")}
-                          value={config.use_mlock}
-                          onChangeValue={(value) => setConfig({ ...config, use_mlock: value })}
-                      />
+                        <ThemedSwitchRow
+                            label={t("Use mlock")}
+                            value={config.use_mlock}
+                            onChangeValue={(value) => setConfig({ ...config, use_mlock: value })}
+                        />
 
-                      <ThemedSwitchRow
-                          label={t("Unified KV Cache")}
-                          value={config.kv_unified}
-                          onChangeValue={(value) => setConfig({ ...config, kv_unified: value })}
-                      />
+                        <ThemedSwitchRow
+                            label={t("Unified KV Cache")}
+                            value={config.kv_unified}
+                            onChangeValue={(value) => setConfig({ ...config, kv_unified: value })}
+                        />
 
-                      <ThemedSwitchRow
-                          label={t("Full SWA Cache")}
-                          value={config.swa_full}
-                          onChangeValue={(value) => setConfig({ ...config, swa_full: value })}
-                      />
+                        <ThemedSwitchRow
+                            label={t("Full SWA Cache")}
+                            value={config.swa_full}
+                            onChangeValue={(value) => setConfig({ ...config, swa_full: value })}
+                        />
 
-                      <ThemedSwitchRow
-                          label="Disable Extra Buffers"
-                          value={config.no_extra_bufts}
-                          onChangeValue={(value) => setConfig({ ...config, no_extra_bufts: value })}
-                      />
+                        <ThemedSwitchRow
+                            label="Disable Extra Buffers"
+                            value={config.no_extra_bufts}
+                            onChangeValue={(value) => setConfig({ ...config, no_extra_bufts: value })}
+                        />
                     </>
                 )}
                 <SectionTitle>{t('model.settings.advanced')}</SectionTitle>
