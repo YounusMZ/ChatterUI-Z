@@ -6,7 +6,7 @@ module.exports = {
         name: IS_DEV ? 'ChatterUI (DEV)' : 'ChatterUI',
         newArchEnabled: true,
         slug: 'ChatterUI',
-        version: '0.11.0',
+        version: '0.11.1',
         orientation: 'default',
         icon: './assets/images/icon.png',
         scheme: 'chatterui',
@@ -61,6 +61,7 @@ module.exports = {
                         enableShrinkResourcesInReleaseBuilds: true,
                         useLegacyPackaging: true,
                         extraProguardRules: '-keep class com.rnllama.** { *; }',
+                        buildArchs: ["arm64-v8a"]
                     },
                 },
             ],
@@ -140,10 +141,10 @@ module.exports = {
             distribution: DISTRIBUTION,
             router: {
                 origin: false,
-            },
-            eas: {
-                projectId: 'd588a96a-5eb0-457a-85bc-e21acfdc60e9',
-            },
+          },
+          eas: {
+            projectId: "413bb447-b1c9-446e-8566-529ce7786385"
+          }
         },
     },
 }
