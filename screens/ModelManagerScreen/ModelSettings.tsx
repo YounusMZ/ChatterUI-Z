@@ -110,7 +110,7 @@ const ModelSettings = () => {
                         />
 
                         <ThemedSlider
-                            label="Micro Batch (uBatch)"
+                            label={t('Micro Batch (uBatch)')}
                             value={config.ubatch}
                             onValueChange={(value) => setConfig({ ...config, ubatch: value })}
                             min={16}
@@ -134,17 +134,17 @@ const ModelSettings = () => {
                         )}
 
                         <HorizontalSelector
-                          label="Flash Attention"
-                          values={flashAttnValues.map((item) => ({
-                              label: item.toUpperCase(),
-                              value: item,
-                          }))}
-                          selected={config.flash_attn}
-                          onPress={(value) => setConfig({ ...config, flash_attn: value })}
+                            label={t('Flash Attention')}
+                            values={flashAttnValues.map((item) => ({
+                                label: item.toUpperCase(),
+                                value: item,
+                            }))}
+                            selected={config.flash_attn}
+                            onPress={(value) => setConfig({ ...config, flash_attn: value })}
                         />
 
                         <HorizontalSelector
-                            label="KV Cache Type (K)"
+                            label={t('KV Cache Type (K)')}
                             values={cacheTypeValues.map((item) => ({
                                 label: item.toUpperCase(),
                                 value: item,
@@ -154,7 +154,7 @@ const ModelSettings = () => {
                         />
 
                         <HorizontalSelector
-                            label="KV Cache Type (V)"
+                            label={t('KV Cache Type (V)')}
                             values={cacheTypeValues.map((item) => ({
                                 label: item.toUpperCase(),
                                 value: item,
@@ -188,31 +188,31 @@ const ModelSettings = () => {
                         )}
 
                         <ThemedSwitchRow
-                          label={t("Use mmap")}
-                          value={config.use_mmap}
-                          onChangeValue={(value) => setConfig({ ...config, use_mmap: value })}
+                            label={t('Use mmap')}
+                            value={config.use_mmap}
+                            onChangeValue={(value) => setConfig({ ...config, use_mmap: value })}
                         />
 
                         <ThemedSwitchRow
-                            label={t("Use mlock")}
+                            label={t('Use mlock')}
                             value={config.use_mlock}
                             onChangeValue={(value) => setConfig({ ...config, use_mlock: value })}
                         />
 
                         <ThemedSwitchRow
-                            label={t("Unified KV Cache")}
+                            label={t('Unified KV Cache')}
                             value={config.kv_unified}
                             onChangeValue={(value) => setConfig({ ...config, kv_unified: value })}
                         />
 
                         <ThemedSwitchRow
-                            label={t("Full SWA Cache")}
+                            label={t('Full SWA Cache')}
                             value={config.swa_full}
                             onChangeValue={(value) => setConfig({ ...config, swa_full: value })}
                         />
 
                         <ThemedSwitchRow
-                            label="Disable Extra Buffers"
+                            label={t('Disable Extra Buffers')}
                             value={config.no_extra_bufts}
                             onChangeValue={(value) => setConfig({ ...config, no_extra_bufts: value })}
                         />

@@ -76,7 +76,7 @@ export const useLocalPreferences = create<LocalPreferences>()(
         {
             name: Storage.EngineData,
             storage: createMMKVStorage(),
-            version: 4,
+            version: 5,
             migrate: (persisted: unknown) => {
                 const previous = persisted as Partial<LocalPreferences> & {
                     lastModel?: { id: number }
